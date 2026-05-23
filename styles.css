@@ -1,0 +1,250 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #121212;
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 2rem;
+  }
+  
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  
+  h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+  }
+  
+  .subtitle {
+    color: #888;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+  }
+  
+  .unit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  
+  .unit-btn {
+    background: #1e1e2e;
+    border: 2px solid #2e2e45;
+    border-radius: 20px;
+    padding: 1.4rem;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: left;
+    color: #e0e0e0;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  }
+  
+  .unit-btn:hover {
+    background: #2a2a40;
+    border-color: #7c7cff;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(124, 124, 255, 0.2);
+    color: #ffffff;
+  }
+  
+  .unit-btn .emoji {
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .back-btn {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+  
+  .back-btn:hover {
+    color: #fff;
+  }
+  
+  .progress {
+    color: #888;
+    font-size: 0.95rem;
+  }
+  
+  .quiz-card {
+    background: #1e1e2e;
+    border: 2px solid #2e2e45;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  }
+  
+  .question {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+  
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .choice-btn {
+    background: #2a2a40;
+    border: 2px solid #3a3a55;
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    color: #e0e0e0;
+    font-size: 1rem;
+    font-family: 'Segoe UI', sans-serif;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  
+  .choice-btn:hover {
+    background: #33334d;
+    border-color: #7c7cff;
+    color: #fff;
+  }
+  
+  .final-score {
+    font-size: 2rem;
+    margin: 1rem 0 1.5rem;
+    color: #7c7cff;
+  }
+
+  .choice-btn.correct {
+    background: #1a3a2a;
+    border-color: #4caf80;
+    color: #4caf80;
+  }
+  
+  .choice-btn.incorrect {
+    background: #3a1a1a;
+    border-color: #cf6679;
+    color: #cf6679;
+  }
+  
+  .explanation {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #252540;
+    border-radius: 10px;
+    color: #aaa;
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  
+  .next-btn {
+    margin-top: 1rem;
+    background: #7c7cff;
+    border: none;
+    border-radius: 12px;
+    padding: 0.9rem 1.5rem;
+    color: #fff;
+    font-size: 1rem;
+    font-family: 'Segoe UI', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  
+  .next-btn:hover {
+    background: #6060dd;
+  }
+
+  .choice-btn.selected {
+    background: #2e2e55;
+    border-color: #7c7cff;
+    color: #fff;
+  }
+  
+  .confirm-btn {
+    margin-top: 1rem;
+    background: #2a2a40;
+    border: 2px solid #3a3a55;
+    border-radius: 12px;
+    padding: 0.9rem 1.5rem;
+    color: #888;
+    font-size: 1rem;
+    font-family: 'Segoe UI', sans-serif;
+    cursor: not-allowed;
+    width: 100%;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  
+  .confirm-btn:not(:disabled) {
+    background: #7c7cff;
+    border-color: #7c7cff;
+    color: #fff;
+    cursor: pointer;
+  }
+  
+  .confirm-btn:not(:disabled):hover {
+    background: #6060dd;
+  }
+
+  .review {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+  
+  .review-item {
+    padding: 1rem;
+    border-radius: 12px;
+    border: 2px solid;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  
+  .review-item.review-correct {
+    background: #1a3a2a;
+    border-color: #4caf80;
+  }
+  
+  .review-item.review-incorrect {
+    background: #3a1a1a;
+    border-color: #cf6679;
+  }
+  
+  .review-question {
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+    color: #fff;
+  }
+  
+  .review-answer {
+    color: #aaa;
+  }
+  
+  .review-correct-answer {
+    color: #4caf80;
+    margin-top: 0.2rem;
+  }
+  
+  .review-explanation {
+    color: #888;
+    margin-top: 0.4rem;
+    font-style: italic;
+  }
